@@ -1,73 +1,215 @@
-body {
+:root {
+  --accent: linear-gradient(to top, #155724, #2a9e45); /* dark green */
+  --accent-light: #1e7e34;
+  --bg: #fdfdfd;
+  --text: #111;
+  --muted: #555;
+  --border: #ccc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #121212;
-  color: white;
-}
-
-.app {
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--text);
   display: flex;
-  height: calc(100vh - 80px);
+  flex-direction: column;
 }
 
-.sidebar {
-  width: 200px;
-  background: #000;
-  padding: 20px;
-}
-
-.sidebar h1 {
-  font-size: 18px;
-  margin-bottom: 20px;
-}
-
-.sidebar nav a {
-  display: block;
-  color: #b3b3b3;
-  margin: 10px 0;
-  text-decoration: none;
-}
-
-.sidebar nav a:hover {
-  color: white;
-}
-
-.main {
-  flex: 1;
-  padding: 20px;
-  overflow-y: auto;
-}
-
-#list {
-  list-style: none;
-  padding: 0;
-}
-
-#list li {
-  padding: 10px;
-  border-bottom: 1px solid #333;
-  cursor: pointer;
-}
-
-#list li:hover {
-  background: #1db954;
-  color: black;
-}
-
-.player {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: #181818;
+/* Header / topbar */
+.topbar {
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px;
-  border-top: 1px solid #333;
+  flex-wrap: wrap;
 }
 
-#current-song {
-  margin-left: 20px;
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.brand small {
+  display: block;
+  font-size: 11px;
+  color: #e0e0e0;
+}
+
+.search input {
+  border: 1px solid var(--border);
+  padding: 5px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+/* Main layout */
+.main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 200px 1fr 300px;
+  gap: 8px;
+  padding: 8px;
+}
+
+/* Sidebar */
+.sidebar {
+  background: #f3f9f3;
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.sidebar h2 {
+  margin-top: 0;
   font-size: 14px;
+  color: var(--accent);
+}
+
+/* Albums */
+.albums {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 4px;
+}
+
+.albums h2 {
+  margin-top: 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.album-card {
+  width: 140px;
+  margin: 6px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: #fdfdfd;
+  float: left;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.album-card:hover {
+  background: #f0f9f0;
+}
+
+.album-art {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 6px;
+  background: linear-gradient(to bottom, green, #155724);
+  color: #fff;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 3px;
+}
+
+/* Songs panel */
+.songs {
+  background: #fff;
+  border: 1px solid var(--border);
+  padding: 8px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.songs h2 {
+  margin-top: 0;
+  font-size: 14px;
+  color: var(--accent);
+}
+
+.songs-list .song {
+  padding: 6px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.songs-list .song:hover {
+  background: #f0f9f0;
+}
+
+.songs-list .title {
+  font-size: 13px;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* Player */
+.player {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  padding-top: 8px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.controls button {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 5px 8px;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.controls button:hover {
+  background: var(--accent-light);
+}
+
+.controls input[type=range] {
+  flex: 1;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-top: 4px;
+}
+/* Responsive tweaks */
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: 1fr;
+  }
+  .albums .album-card {
+    float: none;
+    margin: 8px auto;
+  }
+}
+.album-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
 }

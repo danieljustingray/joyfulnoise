@@ -1,140 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Joyful Noise</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 <body>
-  <div class="app">
-    <!-- Sidebar -->
-    <aside class="sidebar">
-      <h1>🎵 Joyful Noise</h1>
-      <nav>
-        <a href="#" onclick="showAllSongs()">Home</a>
-        <a href="#" onclick="showArtists()">Artists</a>
-        <a href="#" onclick="showAlbums()">Albums</a>
-      </nav>
-    </aside>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"><i class="fa fa-music"></i></div>
+        <div>
+          <h1>Joyful Noise</h1>
+          <small>Christian Songs for daily encouragement</small>
+        </div>
+      </div>
+      <div class="search">
+        <input id="search" placeholder="Search artist / album / song..." />
+      </div>
+    </header>
 
-    <!-- Main -->
     <main class="main">
-      <h2 id="main-title">All Songs</h2>
-      <ul id="list"></ul>
+      <nav class="sidebar">
+        <h2>Artists</h2>
+        <ul id="artistsList" class="list"></ul>
+      </nav>
+
+      <section class="albums">
+        <h2 id="albumsTitle">Albums</h2>
+        <div id="albumsGrid" class="grid"></div>
+      </section>
+
+      <aside class="songs">
+        <h2 id="songsTitle">Songs</h2>
+        <div id="songsList" class="list songs-list"></div>
+
+        <div class="player" id="player">
+          <div class="player-now">
+            <div id="nowTitle">Select a song</div>
+            <div id="nowAlbum" class="muted small"></div>
+          </div>
+
+          <audio id="audio" preload="metadata"></audio>
+
+          <div class="controls">
+            <button id="btnPrev" title="Previous">⏮</button>
+            <button id="btnPlay" title="Play/Pause"><i class="fa fa-play"></i></button>
+            <button id="btnNext" title="Next">⏭</button>
+            <input id="progress" type="range" min="0" max="100" value="0" />
+          </div>
+
+          <div class="meta-row">
+            <div class="time"><span id="curTime">0:00</span> / <span id="dur">0:00</span></div>
+            <div class="volume">
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1"/>
+            </div>
+          </div>
+
+          <div class="queue">
+            <h3>Queue</h3>
+            <ol id="queueList"></ol>
+          </div>
+        </div>
+      </aside>
     </main>
   </div>
 
-  <!-- Player -->
-  <footer class="player">
-    <div id="current-song">Select a song...</div>
-    <audio id="audio" controls></audio>
-  </footer>
-  <script>
-  // 🎵 Music Data (replace file paths with your own MP3s)
-  const musicLibrary = {
-    artists: {
-      "NYCYPCD": [
-        { 
-          title: "01 - The Love of God and the grace of Christ", 
-          album: "Lord, keep my heart", 
-          file: "songs/Lord, keep my heart - NYCYPCD/01.mp3" 
-        },
-        { 
-          title: "02 - Lord, keep my heart", 
-          album: "Lord, keep my heart", 
-          file: "songs/Lord, keep my heart - NYCYPCD/02.mp3" 
-        }
-      ]
-    }
-  };
-
-  // 🎶 Build album collection (group by album name, merge across artists)
-  const albums = {};
-  for (let artist in musicLibrary.artists) {
-    musicLibrary.artists[artist].forEach(song => {
-      if (!albums[song.album]) albums[song.album] = [];
-      albums[song.album].push({ ...song, artist });
-    });
-  }
-
-  // DOM elements
-  const listEl = document.getElementById("list");
-  const audio = document.getElementById("audio");
-  const currentSong = document.getElementById("current-song");
-  const mainTitle = document.getElementById("main-title");
-
-  // Show all songs
-  function showAllSongs() {
-    mainTitle.textContent = "All Songs";
-    listEl.innerHTML = "";
-    for (let artist in musicLibrary.artists) {
-      musicLibrary.artists[artist].forEach(song => {
-        const li = document.createElement("li");
-        li.textContent = `${song.title} – ${artist} (${song.album})`;
-        li.onclick = () => playSong(song, artist);
-        listEl.appendChild(li);
-      });
-    }
-  }
-
-  // Show artists
-  function showArtists() {
-    mainTitle.textContent = "Artists";
-    listEl.innerHTML = "";
-    for (let artist in musicLibrary.artists) {
-      const li = document.createElement("li");
-      li.textContent = artist;
-      li.onclick = () => showSongsByArtist(artist);
-      listEl.appendChild(li);
-    }
-  }
-
-  // Show songs by artist
-  function showSongsByArtist(artist) {
-    mainTitle.textContent = artist;
-    listEl.innerHTML = "";
-    musicLibrary.artists[artist].forEach((song, index) => {
-      const li = document.createElement("li");
-      // add track number if multiple identical titles
-      li.textContent = `${index + 1}. ${song.title} – (${song.album})`;
-      li.onclick = () => playSong(song, artist);
-      listEl.appendChild(li);
-    });
-  }
-
-  // Show albums
-  function showAlbums() {
-    mainTitle.textContent = "Albums";
-    listEl.innerHTML = "";
-    for (let album in albums) {
-      const li = document.createElement("li");
-      li.textContent = album;
-      li.onclick = () => showSongsByAlbum(album);
-      listEl.appendChild(li);
-    }
-  }
-
-  // Show songs by album
-  function showSongsByAlbum(album) {
-    mainTitle.textContent = album;
-    listEl.innerHTML = "";
-    albums[album].forEach((song, index) => {
-      const li = document.createElement("li");
-      li.textContent = `${index + 1}. ${song.title} – ${song.artist}`;
-      li.onclick = () => playSong(song, song.artist);
-      listEl.appendChild(li);
-    });
-  }
-
-  // Play a song
-  function playSong(song, artist) {
-    audio.src = song.file;
-    audio.play();
-    currentSong.textContent = `${song.title} – ${artist} (${song.album})`;
-  }
-
-  // Load all songs on startup
-  showAllSongs();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>
